@@ -1,0 +1,9 @@
+Membership Type,Age Group,City,avg_total_spend,total_items_purchased
+Bronze,Between 35-50,Chicago,499.8827586206897,546
+Bronze,Between 35-50,Houston,447.6482142857141,425
+Gold,Between 35-50,San Francisco,1420.8,19
+Gold,Under 35,New York,1165.0355932203393,901
+Gold,Under 35,San Francisco,1460.4561403508774,1141
+Silver,Between 35-50,Los Angeles,814.65,288
+Silver,Under 35,Los Angeles,799.2114285714289,401
+Silver,Under 35,Miami,690.3896551724141,675

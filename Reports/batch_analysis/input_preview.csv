@@ -1,0 +1,11 @@
+Customer ID,Gender,Age,City,Membership Type,Total Spend,Items Purchased,Average Rating,Discount Applied,Days Since Last Purchase,Satisfaction Level
+101,Female,29,New York,Gold,1120.2,14,4.6,True,25,Satisfied
+102,Male,34,Los Angeles,Silver,780.5,11,4.1,False,18,Neutral
+103,Female,43,Chicago,Bronze,510.75,9,3.4,True,42,Unsatisfied
+104,Male,30,San Francisco,Gold,1480.3,19,4.7,False,12,Satisfied
+105,Male,27,Miami,Silver,720.4,13,4.0,True,55,Unsatisfied
+106,Female,37,Houston,Bronze,440.8,8,3.1,False,22,Neutral
+107,Female,31,New York,Gold,1150.6,15,4.5,True,28,Satisfied
+108,Male,35,Los Angeles,Silver,800.9,12,4.2,False,14,Neutral
+109,Female,41,Chicago,Bronze,495.25,10,3.6,True,40,Unsatisfied
+110,Male,28,San Francisco,Gold,1520.1,21,4.8,False,9,Satisfied

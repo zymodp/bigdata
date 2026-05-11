@@ -1,0 +1,4 @@
+v1
+{"path":"file:///opt/spark-data/realtime_input/batch_001.json","timestamp":1777125422098,"batchId":0}
+{"path":"file:///opt/spark-data/realtime_input/batch_002.json","timestamp":1777125425115,"batchId":0}
+{"path":"file:///opt/spark-data/realtime_input/batch_003.json","timestamp":1777125428132,"batchId":0}

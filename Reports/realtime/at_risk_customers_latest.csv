@@ -1,0 +1,10 @@
+event_time,customer_id,city,membership_type,total_spend,average_rating,days_since_last_purchase,satisfaction_level
+2026-04-25 13:57:05,428,Miami,Silver,737.16,3.8,68,Unsatisfied
+2026-04-25 13:57:02,380,Miami,Silver,716.89,4.2,64,Unsatisfied
+2026-04-25 13:57:02,428,Miami,Silver,646.01,3.9,59,Unsatisfied
+2026-04-25 13:57:02,141,Miami,Silver,807.12,3.9,54,Unsatisfied
+2026-04-25 13:57:08,213,Miami,Silver,622.05,4.3,51,Unsatisfied
+2026-04-25 13:57:02,295,Chicago,Bronze,452.64,3.6,43,Unsatisfied
+2026-04-25 13:57:05,133,Chicago,Bronze,518.9,4.0,39,Unsatisfied
+2026-04-25 13:57:08,393,Houston,Bronze,493.33,3.7,34,Neutral
+2026-04-25 13:57:05,235,Chicago,Bronze,613.78,3.7,33,Neutral

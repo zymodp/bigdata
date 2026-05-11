@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realtime E-commerce Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: #fffdf8;
+      --ink: #1e1f23;
+      --muted: #646970;
+      --accent: #0f766e;
+      --accent-soft: #d6f4ef;
+      --border: #ddd4c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #d8f3dc 0, transparent 28%),
+        linear-gradient(180deg, #f9f4ea 0%, var(--bg) 100%);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(40, 44, 52, 0.05);
+    }
+    .card {
+      padding: 18px;
+    }
+    .card-label {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .card-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .panel {
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+    .empty {
+      color: var(--muted);
+      margin: 0;
+    }
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 90px;
+      gap: 12px;
+      align-items: center;
+    }
+    .bar-label, .bar-value {
+      font-size: 14px;
+    }
+    .bar-track {
+      height: 12px;
+      background: #ece5d9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, #14b8a6 100%);
+      border-radius: 999px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #efe7dc;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #faf6ef;
+    }
+    .footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Realtime E-commerce Dashboard</h1>
+    <p class="subtitle">Saved at 2026-04-25T14:03:34</p>
+    <section class="cards"><div class='card'><div class='card-label'>Processed Batches</div><div class='card-value'>1</div></div><div class='card'><div class='card-label'>Total Events</div><div class='card-value'>36</div></div><div class='card'><div class='card-label'>Latest Revenue</div><div class='card-value'>30575.22</div></div><div class='card'><div class='card-label'>At-Risk Customers</div><div class='card-value'>9</div></div></section>
+    <section class="grid">
+      <section class='panel'><h2>Average Spend by City</h2><div class='bars'><div class='bar-row'><div class='bar-label'>Chicago</div><div class='bar-track'><div class='bar-fill' style='width:33.5%'></div></div><div class='bar-value'>507.26</div></div><div class='bar-row'><div class='bar-label'>Houston</div><div class='bar-track'><div class='bar-fill' style='width:30.9%'></div></div><div class='bar-value'>466.64</div></div><div class='bar-row'><div class='bar-label'>Los Angeles</div><div class='bar-track'><div class='bar-fill' style='width:54.0%'></div></div><div class='bar-value'>817.38</div></div><div class='bar-row'><div class='bar-label'>Miami</div><div class='bar-track'><div class='bar-fill' style='width:46.7%'></div></div><div class='bar-value'>705.85</div></div><div class='bar-row'><div class='bar-label'>New York</div><div class='bar-track'><div class='bar-fill' style='width:79.6%'></div></div><div class='bar-value'>1204.33</div></div><div class='bar-row'><div class='bar-label'>San Francisco</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>1512.31</div></div></div></section>
+      <section class='panel'><h2>Events by Membership Type</h2><div class='bars'><div class='bar-row'><div class='bar-label'>Bronze</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>13</div></div><div class='bar-row'><div class='bar-label'>Gold</div><div class='bar-track'><div class='bar-fill' style='width:84.6%'></div></div><div class='bar-value'>11</div></div><div class='bar-row'><div class='bar-label'>Silver</div><div class='bar-track'><div class='bar-fill' style='width:92.3%'></div></div><div class='bar-value'>12</div></div></div></section>
+      <section class='panel'><h2>Batch KPI History</h2><div class='table-wrap'><table><thead><tr><th>processed_at</th><th>batch_id</th><th>processed_batches</th><th>event_count</th><th>cumulative_event_count</th><th>total_revenue</th><th>avg_spend</th><th>avg_rating</th><th>discounted_orders</th><th>high_value_orders</th><th>at_risk_count</th></tr></thead><tbody><tr><td>2026-04-25T14:03:22</td><td>0</td><td>1</td><td>36</td><td>36</td><td>30575.22</td><td>849.31</td><td>4.04</td><td>15</td><td>11</td><td>9</td></tr></tbody></table></div></section>
+      <section class='panel'><h2>At-Risk Customers</h2><div class='table-wrap'><table><thead><tr><th>event_time</th><th>customer_id</th><th>city</th><th>membership_type</th><th>total_spend</th><th>average_rating</th><th>days_since_last_purchase</th><th>satisfaction_level</th></tr></thead><tbody><tr><td>2026-04-25 13:57:05</td><td>428</td><td>Miami</td><td>Silver</td><td>737.16</td><td>3.8</td><td>68</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:02</td><td>380</td><td>Miami</td><td>Silver</td><td>716.89</td><td>4.2</td><td>64</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:02</td><td>428</td><td>Miami</td><td>Silver</td><td>646.01</td><td>3.9</td><td>59</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:02</td><td>141</td><td>Miami</td><td>Silver</td><td>807.12</td><td>3.9</td><td>54</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:08</td><td>213</td><td>Miami</td><td>Silver</td><td>622.05</td><td>4.3</td><td>51</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:02</td><td>295</td><td>Chicago</td><td>Bronze</td><td>452.64</td><td>3.6</td><td>43</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:05</td><td>133</td><td>Chicago</td><td>Bronze</td><td>518.9</td><td>4.0</td><td>39</td><td>Unsatisfied</td></tr><tr><td>2026-04-25 13:57:08</td><td>393</td><td>Houston</td><td>Bronze</td><td>493.33</td><td>3.7</td><td>34</td><td>Neutral</td></tr><tr><td>2026-04-25 13:57:05</td><td>235</td><td>Chicago</td><td>Bronze</td><td>613.78</td><td>3.7</td><td>33</td><td>Neutral</td></tr></tbody></table></div></section>
+      <section class='panel'><h2>Latest Stream Events</h2><div class='table-wrap'><table><thead><tr><th>event_id</th><th>event_time</th><th>customer_id</th><th>gender</th><th>age</th><th>city</th><th>membership_type</th><th>total_spend</th><th>items_purchased</th><th>average_rating</th><th>discount_applied</th><th>days_since_last_purchase</th><th>satisfaction_level</th><th>is_at_risk</th><th>high_value_order</th></tr></thead><tbody><tr><td>evt-000001</td><td>2026-04-25 13:57:02</td><td>428</td><td>Male</td><td>26</td><td>Miami</td><td>Silver</td><td>646.01</td><td>16</td><td>3.9</td><td>False</td><td>59</td><td>Unsatisfied</td><td>True</td><td>0</td></tr><tr><td>evt-000002</td><td>2026-04-25 13:57:02</td><td>447</td><td>Female</td><td>35</td><td>Houston</td><td>Bronze</td><td>550.85</td><td>10</td><td>2.8</td><td>True</td><td>27</td><td>Unsatisfied</td><td>False</td><td>0</td></tr><tr><td>evt-000003</td><td>2026-04-25 13:57:02</td><td>212</td><td>Male</td><td>31</td><td>San Francisco</td><td>Gold</td><td>1434.01</td><td>22</td><td>4.4</td><td>False</td><td>10</td><td>Satisfied</td><td>False</td><td>1</td></tr><tr><td>evt-000004</td><td>2026-04-25 13:57:02</td><td>380</td><td>Male</td><td>26</td><td>Miami</td><td>Silver</td><td>716.89</td><td>14</td><td>4.2</td><td>True</td><td>64</td><td>Unsatisfied</td><td>True</td><td>0</td></tr><tr><td>evt-000005</td><td>2026-04-25 13:57:02</td><td>317</td><td>Male</td><td>34</td><td>Los Angeles</td><td>Silver</td><td>809.16</td><td>11</td><td>4.1</td><td>False</td><td>19</td><td>Neutral</td><td>False</td><td>0</td></tr><tr><td>evt-000006</td><td>2026-04-25 13:57:02</td><td>295</td><td>Female</td><td>42</td><td>Chicago</td><td>Bronze</td><td>452.64</td><td>9</td><td>3.6</td><td>False</td><td>43</td><td>Unsatisfied</td><td>True</td><td>0</td></tr><tr><td>evt-000007</td><td>2026-04-25 13:57:02</td><td>375</td><td>Female</td><td>37</td><td>Houston</td><td>Bronze</td><td>409.21</td><td>9</td><td>2.8</td><td>False</td><td>20</td><td>Unsatisfied</td><td>False</td><td>0</td></tr><tr><td>evt-000008</td><td>2026-04-25 13:57:02</td><td>286</td><td>Female</td><td>37</td><td>Houston</td><td>Bronze</td><td>473.59</td><td>10</td><td>3.1</td><td>True</td><td>27</td><td>Unsatisfied</td><td>False</td><td>0</td></tr><tr><td>evt-000009</td><td>2026-04-25 13:57:02</td><td>141</td><td>Male</td><td>27</td><td>Miami</td><td>Silver</td><td>807.12</td><td>11</td><td>3.9</td><td>True</td><td>54</td><td>Unsatisfied</td><td>True</td><td>0</td></tr><tr><td>evt-000010</td><td>2026-04-25 13:57:02</td><td>184</td><td>Female</td><td>38</td><td>Houston</td><td>Bronze</td><td>425.94</td><td>6</td><td>3.6</td><td>False</td><td>28</td><td>Unsatisfied</td><td>False</td><td>0</td></tr></tbody></table></div></section>
+      <section class='panel'><h2>Membership Snapshot</h2><div class='table-wrap'><table><thead><tr><th>membership_type</th><th>event_count</th><th>avg_total_spend</th><th>avg_rating</th><th>high_value_orders</th></tr></thead><tbody><tr><td>Bronze</td><td>13</td><td>479.14</td><td>3.44</td><td>0</td></tr><tr><td>Gold</td><td>11</td><td>1372.32</td><td>4.68</td><td>11</td></tr><tr><td>Silver</td><td>12</td><td>770.91</td><td>4.1</td><td>0</td></tr></tbody></table></div></section>
+    </section>
+    <p class="footer">This dashboard is generated from files under Reports/realtime.</p>
+  </div>
+</body>
+</html>

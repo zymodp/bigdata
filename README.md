@@ -86,14 +86,58 @@ Introducing a real-time approach using Apache Kafka, Flume, and Spark Streaming 
 
 ### Running the Real-Time Workflow
 
-Same as before, except that the "preprocessing part" will be done by the **consumers**. To sum up:
+Use VS Code PowerShell. You do not need to switch to the Docker Desktop terminal.
 
-![photo](https://github.com/nourhansowar/E-commerce-Customer-Behavior-Analysis/assets/48545560/1a4fcb0e-50c8-484b-a15f-3674cbce90a7)
+1. Start the current stack:
 
-1. **Start Kafka:** Ensure it's running with topics created.
-2. **Run Kafka Producer:** Simulate or generate real-time transactions.
-3. **Start Stream Processing:** Use Spark Streaming consumers to process real-time data.
-4. **Store Processed Data:** Verify data is stored in Hadoop HDFS or PostgreSQL.
-5. **Generate Visual Reports:** Utilize visualization tools for real-time insights.
+   ```
+   docker compose up -d
+   ```
+
+2. Start the realtime Spark processor in file-stream mode:
+
+   ```
+   docker exec -it spark-master /opt/spark/bin/spark-submit /opt/spark-apps/realtime_processor.py --source-type files --max-batches 5 --trigger-seconds 5 --reset-output
+   ```
+
+3. In another PowerShell window, publish demo stream events into the watched input directory:
+
+   ```
+   docker exec -it spark-master python /opt/spark-apps/realtime_producer.py --mode files --iterations 5 --batch-size 20 --sleep-seconds 5 --reset-output
+   ```
+
+4. After the processor exits, check the saved outputs on the host:
+
+   - `Reports/realtime/summary.md`
+   - `Reports/realtime/dashboard.html`
+   - `Reports/realtime/kpi_history.csv`
+   - `Reports/realtime/latest_events.csv`
+   - `Reports/realtime/at_risk_customers_latest.csv`
+
+5. If you want to regenerate the HTML dashboard from saved CSV files:
+
+   ```
+   docker exec -it spark-master python /opt/spark-apps/render_realtime_dashboard.py
+   ```
+
+6. If you want one front-end page that summarizes both batch and realtime outputs together:
+
+   ```
+   python apps/render_analysis_dashboard.py
+   ```
+
+   Output:
+
+   - `Reports/analysis_dashboard.html`
+
+7. Optional Kafka mode:
+
+   Kafka services are placed behind the `kafka` profile because some environments cannot pull Kafka images from Docker Hub.
+
+   ```
+   docker compose --profile kafka up -d zookeeper kafka-broker
+   docker exec -it spark-master /opt/spark/bin/spark-submit /opt/spark-apps/realtime_processor.py --source-type kafka --max-batches 5 --trigger-seconds 5
+   docker exec -it spark-master python /opt/spark-apps/realtime_producer.py --mode kafka --iterations 5 --batch-size 20 --sleep-seconds 5
+   ```
 ---
 By combining batch and real-time approaches, this project provides a comprehensive understanding of both historical and dynamic e-commerce customer behavior and that's it :D

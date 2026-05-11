@@ -1,7 +1,26 @@
-FROM openjdk:11.0.11-jre-slim-buster as builder
+FROM eclipse-temurin:11-jre-jammy AS builder
 
 # Add Dependencies for PySpark
-RUN apt-get update && apt-get install -y curl vim wget software-properties-common ssh net-tools ca-certificates python3 python3-pip python3-numpy python3-matplotlib python3-scipy python3-pandas python3-simpy
+RUN set -eux; \
+    sed -i 's|http://archive.ubuntu.com/ubuntu|https://mirrors.aliyun.com/ubuntu|g' /etc/apt/sources.list; \
+    sed -i 's|http://security.ubuntu.com/ubuntu|https://mirrors.aliyun.com/ubuntu|g' /etc/apt/sources.list; \
+    apt-get update -o Acquire::Retries=5; \
+    apt-get install -y --no-install-recommends -o Acquire::Retries=5 \
+        curl \
+        vim \
+        wget \
+        software-properties-common \
+        ssh \
+        net-tools \
+        ca-certificates \
+        python3 \
+        python3-pip \
+        python3-numpy \
+        python3-matplotlib \
+        python3-scipy \
+        python3-pandas \
+        python3-simpy; \
+    rm -rf /var/lib/apt/lists/*
 
 RUN update-alternatives --install "/usr/bin/python" "python" "$(which python3)" 1
 
@@ -18,7 +37,7 @@ RUN wget --no-verbose -O apache-spark.tgz "https://archive.apache.org/dist/spark
 && rm apache-spark.tgz
 
 
-FROM builder as apache-spark
+FROM builder AS apache-spark
 
 WORKDIR /opt/spark
 

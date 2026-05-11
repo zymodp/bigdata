@@ -1,31 +1,33 @@
 #!/bin/bash
+set -euo pipefail
 
-. "/opt/spark/bin/load-spark-env.sh"
-hadoop fs -mkdir       /tmp
-hadoop fs -mkdir -p    /user/hive/warehouse
-hadoop fs -chmod g+w   /tmp
-hadoop fs -chmod g+w   /user/hive/warehouse
+SPARK_MASTER_PORT="${SPARK_MASTER_PORT:-7077}"
+SPARK_MASTER_WEBUI_PORT="${SPARK_MASTER_WEBUI_PORT:-8080}"
+SPARK_WORKER_WEBUI_PORT="${SPARK_WORKER_WEBUI_PORT:-8080}"
+SPARK_MASTER="${SPARK_MASTER:-spark://spark-master:7077}"
+SPARK_WORKLOAD="${SPARK_WORKLOAD:-master}"
+SPARK_LOG_DIR="${SPARK_LOG_DIR:-/opt/spark/logs}"
+SPARK_MASTER_LOG="${SPARK_MASTER_LOG:-${SPARK_LOG_DIR}/spark-master.out}"
+SPARK_WORKER_LOG="${SPARK_WORKER_LOG:-${SPARK_LOG_DIR}/spark-worker.out}"
 
-cd $HIVE_HOME/bin
-./hiveserver2 --hiveconf hive.server2.enable.doAs=false
+mkdir -p "${SPARK_LOG_DIR}"
+touch "${SPARK_MASTER_LOG}" "${SPARK_WORKER_LOG}"
+ln -sf /dev/stdout "${SPARK_MASTER_LOG}"
+ln -sf /dev/stdout "${SPARK_WORKER_LOG}"
 
-if [ "$SPARK_WORKLOAD" == "master" ];
-then
-
-export SPARK_MASTER_HOST=`hostname`
-
-cd /opt/spark/bin && ./spark-class org.apache.spark.deploy.master.Master --ip $SPARK_MASTER_HOST --port $SPARK_MASTER_PORT --webui-port $SPARK_MASTER_WEBUI_PORT >> $SPARK_MASTER_LOG
-
-elif [ "$SPARK_WORKLOAD" == "worker" ];
-then
-
-cd /opt/spark/bin && ./spark-class org.apache.spark.deploy.worker.Worker --webui-port $SPARK_WORKER_WEBUI_PORT $SPARK_MASTER >> $SPARK_WORKER_LOG
-
-elif [ "$SPARK_WORKLOAD" == "submit" ];
-then
-    echo "SPARK SUBMIT"
+if [ "${SPARK_WORKLOAD}" = "master" ]; then
+    export SPARK_MASTER_HOST="${SPARK_MASTER_HOST:-$(hostname)}"
+    exec /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master \
+        --host "${SPARK_MASTER_HOST}" \
+        --port "${SPARK_MASTER_PORT}" \
+        --webui-port "${SPARK_MASTER_WEBUI_PORT}"
+elif [ "${SPARK_WORKLOAD}" = "worker" ]; then
+    exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker \
+        --webui-port "${SPARK_WORKER_WEBUI_PORT}" \
+        "${SPARK_MASTER}"
+elif [ "${SPARK_WORKLOAD}" = "submit" ]; then
+    exec /bin/bash
 else
-    echo "Undefined Workload Type $SPARK_WORKLOAD, must specify: master, worker, submit"
+    echo "Undefined workload type: ${SPARK_WORKLOAD}" >&2
+    exit 1
 fi
-
-
